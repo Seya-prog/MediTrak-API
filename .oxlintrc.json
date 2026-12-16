@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "no-console": "error",
+    "no-unused-vars": "error",
+    "no-explicit-any": "error"
+  },
+  "ignorePatterns": ["dist/**", "node_modules/**"]
+}
