@@ -20,7 +20,16 @@ export function configureApp(
 ): void {
   const corsOrigins = parseCorsOrigins(process.env.CORS_ORIGIN);
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+          'img-src': ["'self'", 'data:', 'blob:'],
+        },
+      },
+    }),
+  );
   app.enableCors({
     origin: corsOrigins,
     credentials: true,
